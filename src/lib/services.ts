@@ -5,6 +5,8 @@ export type Service = {
   youDo: string;
   cost: string;
   color: string;
+  /** Not part of class setup: added when the site grows. */
+  later?: boolean;
 };
 
 export const services: Service[] = [
@@ -28,7 +30,7 @@ export const services: Service[] = [
     name: "Neon",
     role: "Your database",
     analogy: "A spreadsheet your website can read and write: bookings, sign-ups, orders.",
-    youDo: "Click “Continue with GitHub”, then approve.",
+    youDo: "Nothing. Claude adds it through Vercel.",
     cost: "Free",
     color: "#1f4e46",
   },
@@ -36,16 +38,18 @@ export const services: Service[] = [
     name: "Cloudflare",
     role: "Your domain name & security",
     analogy: "The front door: yourbusiness.com points here, and it keeps the bad bots out.",
-    youDo: "Create an account, then click “Allow”.",
+    youDo: "Later, when your site grows. Claude walks you through it.",
     cost: "Free (domains at cost)",
     color: "#c4553b",
+    later: true,
   },
   {
     name: "Resend",
     role: "Sends email from your site",
     analogy: "The mail carrier for contact forms, receipts, and confirmations.",
-    youDo: "Click “Continue with GitHub”. Claude handles the key.",
+    youDo: "Later, once your domain is connected. Claude adds it through Vercel.",
     cost: "Free up to 3,000 emails/mo",
     color: "#b88a2e",
+    later: true,
   },
 ];

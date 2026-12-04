@@ -43,9 +43,9 @@ const recipes: Recipe[] = [
     icon: "✉️",
     tag: "Email",
     title: "Contact form that emails me",
-    why: "Uses Resend. Messages land in your inbox and get saved to your database.",
+    why: "Messages get saved to your database. Once your domain is connected, they can land in your inbox too.",
     prompt:
-      "Add a contact form to the site. When someone submits it, save the message in the database and email it to me at [YOUR EMAIL] using Resend. Show the visitor a friendly thank-you message. Deploy it and send me a test.",
+      "Add a contact form to the site. When someone submits it, save the message in the database and show the visitor a friendly thank-you message. Give me a simple password-protected page where I can read the messages. If my domain is connected, also email each message to me at [YOUR EMAIL]. Deploy it and send me a test.",
   },
   {
     id: "bookings",
@@ -55,7 +55,7 @@ const recipes: Recipe[] = [
     title: "Bookings & appointments",
     why: "Your first real web app: customers pick a time, you get notified.",
     prompt:
-      "Add an appointment booking page. Customers choose a service and an open time slot (I'm available [DAYS/HOURS]), enter their name, email and phone, and get a confirmation email. Store bookings in the database. Give me a simple password-protected page where I can see upcoming bookings.",
+      "Add an appointment booking page. Customers choose a service and an open time slot (I'm available [DAYS/HOURS]), enter their name, email and phone, and see a confirmation (plus a confirmation email if my domain is connected). Store bookings in the database. Give me a simple password-protected page where I can see upcoming bookings.",
   },
   {
     id: "signups",
@@ -83,9 +83,9 @@ const recipes: Recipe[] = [
     icon: "🌍",
     tag: "Domain",
     title: "Connect my domain name",
-    why: "Point yourbusiness.com at your new site using Cloudflare.",
+    why: "Point yourbusiness.com at your new site, and let it send email from your own address.",
     prompt:
-      "I own the domain [YOURDOMAIN.COM]. It's registered at [GoDaddy / Squarespace / Cloudflare / not sure]. Walk me through connecting it to this site on Vercel using Cloudflare for DNS. Do as much as you can yourself and tell me exactly what to click for the rest.",
+      "I own the domain [YOURDOMAIN.COM]. It's registered at [GoDaddy / Squarespace / Cloudflare / not sure]. Walk me through connecting it to this site on Vercel, then set up email (Resend through the Vercel Marketplace) so the site can send from my domain. Do as much as you can yourself and tell me exactly what to click for the rest.",
   },
   {
     id: "explain",
@@ -166,7 +166,7 @@ const SLIDES: Slide[] = [
           <G>what you want.</G>
         </h1>
         <p className={`${body} mt-[4vh] max-w-[44ch]`}>
-          Open your project in VS Code, click the Claude icon, and start talking. Not sure where to begin? Copy one of
+          Open Claude Desktop, click the Code tab, choose your project folder, and start talking. Not sure where to begin? Copy one of
           these messages, fill in the{" "}
           <span className="rounded-md bg-deck-accent/15 px-1.5 font-mono text-[0.85em] text-deck-accent">[BRACKETS]</span>,
           and send it.

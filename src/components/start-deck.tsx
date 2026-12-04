@@ -96,22 +96,27 @@ const moments = [
   {
     icon: "🛠️",
     title: "Installing your tools",
-    text: "Click “Allow” when Claude asks. Mac: you'll type your password once (it stays hidden, which is normal). Windows: Claude will ask you to quit and reopen it once.",
+    text: "Click “Allow” when Claude asks. Mac: you'll type your password once (it stays hidden, which is normal). Windows: click Yes on the install popups, quit and reopen Claude once, and say yes to a standard developer setting.",
+  },
+  {
+    icon: "🧩",
+    title: "Claude's Chrome extension",
+    text: "Click “Add to Chrome”, then sign in with your Claude account. From then on, Claude opens the pages and fills in the forms. You just click the buttons it names.",
   },
   {
     icon: "🐙",
     title: "GitHub",
-    text: "Create an account in the page Claude opens. Type the 8-letter code Claude shows you, then click Authorize.",
+    text: "Sign up (“Continue with Google” is easiest). Paste the code Claude shows you with Ctrl+V or ⌘V, then click Authorize.",
   },
   {
     icon: "🔗",
-    title: "Vercel, Neon & Resend",
-    text: "On each page, click “Continue with GitHub”, then Authorize. That's the whole step.",
+    title: "Vercel",
+    text: "Click “Continue with GitHub” and Authorize. Then Claude asks for three more clicks: Allow Access, Install, and Accept & Install. That adds your database, with no extra accounts or keys.",
   },
   {
-    icon: "☁️",
-    title: "Cloudflare",
-    text: "Create an account with your email, confirm the email, then click “Allow” on the page Claude opens.",
+    icon: "📸",
+    title: "Showing Claude your screen",
+    text: "Not sure what you're looking at? Windows: press Win+Shift+S, drag a box, then Ctrl+V in the chat. Mac: ⌘+Control+Shift+4, drag a box, then ⌘V.",
   },
   {
     icon: "✍️",
@@ -231,8 +236,8 @@ const SLIDES: Slide[] = [
           <p>Run the installer, then open Claude and sign in with the account you just made.</p>
         )}
         <Callout icon="🌐">
-          Use <B>Google Chrome</B> as your browser. During setup, Claude will offer to add its Chrome extension so it
-          can look at web pages with you later. That part is optional.
+          You&apos;ll need <B>Google Chrome</B>. During setup, Claude adds its Chrome extension so it can open pages
+          and click through sign-ups with you. If you don&apos;t have Chrome yet, Claude installs it for you.
         </Callout>
       </StepSlide>
     ),

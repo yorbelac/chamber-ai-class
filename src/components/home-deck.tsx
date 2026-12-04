@@ -24,9 +24,10 @@ const youDo = [
 ];
 
 const claudeDoes = [
-  "Installs VS Code, Git, Node.js and the developer tools",
-  "Walks you through each sign-up, one click at a time",
-  "Connects GitHub, Vercel, Neon, Cloudflare and Resend",
+  "Installs Chrome, Node.js and the developer tools",
+  "Adds its Chrome extension, so it can open pages and click for you",
+  "Walks you through two sign-ups, one click at a time",
+  "Connects GitHub and Vercel, then adds your database",
   "Creates your project and puts it live on the internet",
   "Saves, publishes and manages your database from then on",
 ];
@@ -44,12 +45,12 @@ const toolkit = [
     icon: serviceIcons[s.name] ?? "•",
     title: `${s.name}: ${s.role.toLowerCase()}`,
     text: s.analogy,
-    foot: s.cost,
+    foot: s.later ? `Later · ${s.cost}` : s.cost,
   })),
   {
     icon: "✳️",
     title: "Claude Code: the builder",
-    text: "Lives inside Claude Desktop and VS Code. It writes the code, saves to GitHub, publishes to Vercel, and manages your database. You just talk to it.",
+    text: "Lives inside Claude Desktop. It writes the code, saves to GitHub, publishes to Vercel, and manages your database. You just talk to it.",
     foot: "Included with Claude Pro ($20/mo)",
   },
 ];

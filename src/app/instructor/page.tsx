@@ -8,8 +8,8 @@ const costs = [
   ["GitHub", "Free", "Private repos included."],
   ["Vercel", "Free → $20/mo", "Hobby is for non-commercial use. A live business site should move to Pro."],
   ["Neon", "Free", "0.5 GB storage, scales to zero. Plenty for a small business."],
-  ["Cloudflare", "Free", "Domains at wholesale cost (~$10/yr) if they buy through Cloudflare."],
-  ["Resend", "Free", "3,000 emails/mo. Sending from their own domain requires DNS verification."],
+  ["Resend (later)", "Free", "3,000 emails/mo. Not in class setup: the Marketplace install needs a domain the student owns."],
+  ["Cloudflare (later)", "Free", "Not in class setup. For DNS, and R2 storage once media traffic grows (R2 needs a card on file)."],
 ];
 
 const checklist = [
@@ -30,8 +30,12 @@ const gotchas = [
   ["Usage limits", "Setup is a long, tool-heavy session. On Pro, a student who already used Claude heavily that day could hit the limit mid-setup. Progress is saved, but it stalls them for hours. Time a full run on a fresh Pro account."],
   ["Hosting this site", "The pasted message points at this site's /setup.md, so it must be deployed at a public https address. A localhost or plain-http address won't work on students' laptops."],
   ["Claude Desktop on Windows needs Git", "That's why Git is a manual step on Windows before the Code tab will work."],
-  ["Vercel GitHub app", "If a student skips “Install” for the Vercel GitHub app, pushes won't auto-deploy. Claude can still deploy with the CLI, and the playbook re-opens the install page."],
-  ["Resend sandbox", "Until a domain is verified, Resend only delivers to the account owner's address. Fine for contact forms that email the owner."],
+  ["Vercel GitHub app", "Vercel's sign-up no longer reliably offers its GitHub app, and without it the repo can't connect or auto-deploy. The playbook installs it as its own step."],
+  ["Claude in Chrome", "Required. Claude installs Chrome if needed, and the student adds the extension before any sign-ups. Claude then drives the sign-ups; the student clicks Authorize, Allow Access, Install and Accept & Install."],
+  ["Other browsers popping up", "CLI logins can open the student's default browser (Edge, Brave…), possibly signed in to someone else. Students should close those. Claude approves everything in Chrome."],
+  ["Marketplace terms", "The first Marketplace install (Neon) stops until the student clicks Accept & Install on a terms page. Claude opens it and retries."],
+  ["PowerShell scripts", "Windows blocks npm's PowerShell launchers by default. With the student's OK, the playbook sets CurrentUser to RemoteSigned once. On IT-managed machines it leaves it alone."],
+  ["Email needs a domain", "Resend through the Marketplace requires a domain the student owns, so email is a later build step, after the domain is connected."],
   ["Permission prompts", "Claude asks before running commands. Tell students to read the one-line explanation and click Allow. It's also a good teaching moment about trust."],
 ];
 
@@ -45,8 +49,9 @@ export default function InstructorPage() {
           Students do four human-only things: make a Claude account, install Claude Desktop, open the Code tab, and
           paste one message. That message tells Claude to read{" "}
           <Link href="/setup.md">/setup.md</Link>, a playbook written <i>for Claude</i>. It installs the tools,
-          walks the student through each sign-up, logs in every CLI, scaffolds a Next.js + Neon + Resend project,
-          pushes it to GitHub, deploys it to Vercel, emails them proof, and opens VS Code.
+          adds the Claude in Chrome extension, walks the student through two sign-ups (GitHub and Vercel), scaffolds a
+          Next.js project, adds a Neon database through the Vercel Marketplace (so students never handle an API key),
+          pushes it to GitHub, deploys it to Vercel, and opens the live site.
         </p>
         <p>
           <b>To change the student experience, edit <code>public/setup.md</code> and redeploy.</b> Every student who

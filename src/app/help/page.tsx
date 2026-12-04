@@ -25,6 +25,18 @@ const faqs: { q: string; a: string }[] = [
     a: "Your progress is saved. The limit resets after a few hours. When it does, paste the setup message again and Claude continues where it stopped.",
   },
   {
+    q: "Another browser window opened (Edge, Brave, Firefox…).",
+    a: "Just close it. Claude does everything in Chrome, where it can see the page. Never click Allow in a window Claude didn't ask you about.",
+  },
+  {
+    q: "On Windows, Claude asked to turn on a “developer setting”.",
+    a: "It lets developer tools run in PowerShell, Windows' command window, for your user account only. Anything downloaded from the internet still has to be signed. It's the standard setting for anyone building software. Saying no is fine too.",
+  },
+  {
+    q: "How do I show Claude what's on my screen?",
+    a: "Windows: press Win + Shift + S, drag a box around what you see, then press Ctrl + V in the Claude chat. Mac: press ⌘ + Control + Shift + 4, drag a box, then press ⌘ + V in the chat.",
+  },
+  {
     q: "It asks for an administrator password I don't have.",
     a: "This computer doesn't let you install software, which is common on work laptops. Raise your hand. You'll need a computer where you're the administrator.",
   },
@@ -38,7 +50,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Windows says “Do you want to allow this app to make changes?”",
-    a: "Click Yes. That's Windows confirming an install Claude started for you (VS Code, Node.js, etc.).",
+    a: "Click Yes. That's Windows confirming an install Claude started for you (Git, Node.js, etc.).",
   },
   {
     q: "A sign-in page said the code expired.",
@@ -58,7 +70,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What will this cost me?",
-    a: "Claude Pro is $20/month. GitHub, Neon, Cloudflare and Resend have generous free plans. Vercel is free while you're learning. Once your site is used for your business, Vercel's terms require the Pro plan ($20/month). Domain names are about $10 to $15 a year.",
+    a: "Claude Pro is $20/month. GitHub and Neon (your database) are free. Email and Cloudflare, if you add them later, also start free. Vercel is free while you're learning. Once your site is used for your business, Vercel's terms require the Pro plan ($20/month). Domain names are about $10 to $15 a year.",
   },
 ];
 
