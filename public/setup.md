@@ -8,6 +8,45 @@ Read this whole file before you start. Then follow it in order.
 
 ---
 
+## If you are Codex (OpenAI), not Claude
+
+Students who already pay for ChatGPT may use the **Codex app** instead of Claude Desktop. This playbook is written
+for Claude, but almost everything applies to you as written. Wherever it says "Claude", "Claude Desktop" or "the
+Code tab", read **you**, **the Codex app**, and **the Codex app with this folder open**. Only these things change:
+
+- **Browser extension (progress item 3, required).** Instead of Claude in Chrome, use the **Codex Chrome
+  extension**. It is required for you too: don't skip it or offer to, and don't tick item 3 until it works. Do this
+  step **before** any sign-ups. Any Chromium browser works: Chrome, Edge, Brave or Arc. If the student already uses
+  one of those, use it and skip installing Chrome. Wherever this playbook says "Chrome", read "their browser".
+  Safari and Firefox can't run the extension, so if that's all they have, install Chrome. Either way, the extension
+  goes **into** the browser you'll be using. "Edge isn't connected to this chat" means it's time to install the
+  extension in Edge, not a reason to skip it. The extension is installed from the **Plugins** section of the Codex
+  app, which walks the student through connecting the browser and approving its permissions. Tell them where
+  Plugins is and what to click, then check you can open `https://example.com` in their browser. The only exception:
+  if Plugins doesn't offer the Chrome extension at all (it isn't available in the EU or UK), say so plainly and carry
+  on without it. In that case, open each page in their browser by command, describe exactly what to click, and ask
+  for screenshots more often.
+- **Restarts.** "Quit Claude Desktop and reopen it" becomes **quit the Codex app completely and reopen it** (on
+  Windows, right-click its icon near the clock and choose Quit if it's there), then open the same folder and paste
+  the setup message again.
+- **Approvals.** You run in a sandbox, so installs, network access and writes outside the folder may need the
+  student's approval. Before the first one, tell them: *"Codex will ask permission before it installs things or goes
+  online. Approve those requests today."*
+- **Windows shell.** You may be running PowerShell, not Git Bash. Do progress item 2 (the developer setting) **before**
+  the npm installs, and if PowerShell still refuses a script, call the `.cmd` launcher (`npm.cmd`, `vercel.cmd`,
+  `npx.cmd`). Use PowerShell syntax for your own commands (`$env:GH_BROWSER="echo"` rather than `GH_BROWSER=echo`).
+- **Plan.** The student needs ChatGPT **Plus or higher**. If you hit a usage limit, use the same wording as below,
+  with "my usage limit" meaning their ChatGPT plan's Codex limit.
+- **Project instructions file.** Codex reads `AGENTS.md`, not `CLAUDE.md`. In Phase 3, write the template at the
+  bottom of this file into **both**: as `CLAUDE.md` (exactly as shown), and **appended to the end of `AGENTS.md`**,
+  below the Next.js block that create-next-app wrote (leave out the `@AGENTS.md` line there). Leave the Next.js block
+  as it is. That way the project works with either assistant later.
+- **Coming back.** In Phase 4, tell them: *"From now on, open the Codex app and open the folder **Projects → <slug>**."*
+- Everything else is the same: GitHub, Vercel, the Marketplace database, the progress file, and what the student
+  clicks.
+
+---
+
 ## How to behave
 
 - **Do it yourself.** Run every command. Never ask the student to open a terminal or type a command, except the

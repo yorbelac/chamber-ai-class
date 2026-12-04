@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { OsProvider } from "@/components/os";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s · Launchpad",
   },
   description:
-    "A guided setup for the Chamber of Commerce AI class. Create a few accounts, paste one message, and Claude sets up everything else.",
+    "A guided setup for the Chamber of Commerce AI class. Create a few accounts, paste one message, and your AI sets up everything else.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -28,9 +29,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${fraunces.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        {/* Mac/Windows and Claude/Codex choices are shared by every page, so /build and the rest follow /start. */}
+        <OsProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </OsProvider>
       </body>
     </html>
   );

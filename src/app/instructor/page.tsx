@@ -5,6 +5,7 @@ export const metadata: Metadata = { title: "Instructor notes", robots: { index: 
 
 const costs = [
   ["Claude Pro", "$20/mo", "Required. Claude Code isn't on the free plan. Heavy builders may want Max."],
+  ["or ChatGPT Plus", "$20/mo", "Alternative for students who already pay for ChatGPT: they use the Codex app instead. Same playbook; it has a Codex section."],
   ["GitHub", "Free", "Private repos included."],
   ["Vercel", "Free → $20/mo", "Hobby is for non-commercial use. A live business site should move to Pro."],
   ["Neon", "Free", "0.5 GB storage, scales to zero. Plenty for a small business."],
@@ -36,6 +37,7 @@ const gotchas = [
   ["Marketplace terms", "The first Marketplace install (Neon) stops until the student clicks Accept & Install on a terms page. Claude opens it and retries."],
   ["PowerShell scripts", "Windows blocks npm's PowerShell launchers by default. With the student's OK, the playbook sets CurrentUser to RemoteSigned once. On IT-managed machines it leaves it alone."],
   ["Email needs a domain", "Resend through the Marketplace requires a domain the student owns, so email is a later build step, after the domain is connected."],
+  ["Codex students", "Students with ChatGPT Plus can pick Codex on /start (the slides turn blue and the steps change). Codex uses its own Chrome extension (from the app's Plugins section; not available in the EU or UK) and writes its project notes into AGENTS.md as well as CLAUDE.md. Not yet dry-run end to end: test one Codex setup before class."],
   ["Permission prompts", "Claude asks before running commands. Tell students to read the one-line explanation and click Allow. It's also a good teaching moment about trust."],
 ];
 

@@ -130,6 +130,21 @@ details[open] .chev {
   --deck-dots: rgba(22, 19, 15, 0.08);
   color-scheme: light;
 }
+/* Codex students get a cooler blue/violet accent so it's obvious at a glance which path they're on. */
+.deck[data-ai="codex"] {
+  --deck-bg: #08090c;
+  --deck-accent: #5b8cff;
+  --deck-accent-2: #a78bfa;
+  --deck-glow-a: rgba(91, 140, 255, 0.26);
+  --deck-glow-b: rgba(167, 139, 250, 0.18);
+}
+.deck[data-mode="light"][data-ai="codex"] {
+  --deck-bg: #f5f6f9;
+  --deck-accent: #2f63e0;
+  --deck-accent-2: #7c5ce6;
+  --deck-glow-a: rgba(47, 99, 224, 0.14);
+  --deck-glow-b: rgba(124, 92, 230, 0.12);
+}
 @theme inline {
   --color-deck-bg: var(--deck-bg);
   --color-deck-fg: var(--deck-fg);

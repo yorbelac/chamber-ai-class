@@ -17,13 +17,13 @@ import {
 } from "./deck";
 
 const youDo = [
-  { t: "Make a Claude account", d: "Sign up at claude.ai and choose the Pro plan." },
-  { t: "Install Claude Desktop", d: "One download, like any other app. Windows also needs Git, one more quick install." },
-  { t: "Open the Code tab", d: "Click Code at the top of Claude Desktop and pick a folder." },
+  { t: "Get an AI plan", d: "Claude Pro or ChatGPT Plus. Already pay for one? Use that." },
+  { t: "Install its app", d: "Claude Desktop or the Codex app. One download, like any other app." },
+  { t: "Pick a folder", d: "Point the app at your Documents folder." },
   { t: "Paste one message", d: "We give you the exact words. Copy, paste, press Enter." },
 ];
 
-const claudeDoes = [
+const aiDoes = [
   "Installs Chrome, Node.js and the developer tools",
   "Adds its Chrome extension, so it can open pages and click for you",
   "Walks you through two sign-ups, one click at a time",
@@ -49,17 +49,17 @@ const toolkit = [
   })),
   {
     icon: "✳️",
-    title: "Claude Code: the builder",
-    text: "Lives inside Claude Desktop. It writes the code, saves to GitHub, publishes to Vercel, and manages your database. You just talk to it.",
-    foot: "Included with Claude Pro ($20/mo)",
+    title: "Your AI: the builder",
+    text: "Claude Code or Codex, in its desktop app. It writes the code, saves to GitHub, publishes to Vercel, and manages your database. You just talk to it.",
+    foot: "Claude Pro or ChatGPT Plus (about $20/mo)",
   },
 ];
 
 const bring = [
   { icon: "💻", title: "Your laptop", text: "Mac or Windows (not a Chromebook or iPad), charged, with a few GB free and an admin login you know the password to." },
   { icon: "📧", title: "Your email inbox", text: "Open on your phone. You'll receive a few verification codes." },
-  { icon: "💳", title: "A credit card", text: "For Claude Pro ($20/mo). Everything else starts free." },
-  { icon: "🌐", title: "Your website address", text: "If you have one. Claude can rebuild it as your starting point." },
+  { icon: "💳", title: "A credit card", text: "For Claude Pro or ChatGPT Plus (about $20/mo), if you don't already pay for one. Everything else starts free." },
+  { icon: "🌐", title: "Your website address", text: "If you have one. Your AI can rebuild it as your starting point." },
 ];
 
 const SLIDES: Slide[] = [
@@ -72,11 +72,11 @@ const SLIDES: Slide[] = [
         <h1 className={`${heading} mt-7 text-[clamp(3.25rem,8.5vw,10rem)]`}>
           You describe it.
           <br />
-          <G>Claude builds it.</G>
+          <G>AI builds it.</G>
         </h1>
         <p className={`${body} mt-[4vh] max-w-[46ch]`}>
           In about an hour you&apos;ll have a computer set up like a professional developer&apos;s, with a live website
-          you can change just by asking. You do four small things. Claude does the rest.
+          you can change just by asking. You do four small things. Your AI does the rest.
         </p>
         <div className="mt-[5vh] flex flex-wrap gap-3">
           <DeckLink href="/start">Start setup →</DeckLink>
@@ -137,25 +137,25 @@ const SLIDES: Slide[] = [
     ),
   },
   {
-    id: "claudes-part",
-    label: "Claude's part",
-    builds: claudeDoes.length,
+    id: "ai-part",
+    label: "AI's part",
+    builds: aiDoes.length,
     render: ({ build }) => (
       <div className="grid items-center gap-x-[5vw] gap-y-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div>
-          <Badge>Claude&apos;s part</Badge>
+          <Badge>Your AI&apos;s part</Badge>
           <h2 className={`${heading} mt-6 text-[clamp(3rem,6.5vw,7.5rem)]`}>
             Everything <G>else.</G>
           </h2>
           <div className="mt-[4vh]">
             <Callout icon="👆">
-              When Claude needs you, it stops and says exactly what to click, like &ldquo;Click the green{" "}
+              When your AI needs you, it stops and says exactly what to click, like &ldquo;Click the green{" "}
               <B>Authorize</B> button.&rdquo; You never type code.
             </Callout>
           </div>
         </div>
         <ul className="space-y-[1.4vh]">
-          {claudeDoes.map((c, i) => {
+          {aiDoes.map((c, i) => {
             const shown = i < build;
             return (
               <li
@@ -245,7 +245,7 @@ const SLIDES: Slide[] = [
           <G>set up.</G>
         </h2>
         <p className={`${body} mt-[4vh] max-w-[40ch]`}>
-          Four quick steps (five on Windows). The last one is pasting a message, and Claude takes it from there.
+          Four quick steps. The last one is pasting a message, and your AI takes it from there.
         </p>
         <div className="mt-[5vh] flex flex-wrap gap-3">
           <DeckLink href="/start">Start setup →</DeckLink>

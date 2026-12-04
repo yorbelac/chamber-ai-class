@@ -5,6 +5,14 @@ export const metadata: Metadata = { title: "Help" };
 
 const faqs: { q: string; a: string }[] = [
   {
+    q: "I already pay for ChatGPT. Do I need Claude too?",
+    a: "No. Use Codex, OpenAI's builder, which comes with ChatGPT Plus and higher. On the setup page, choose Codex at “Which AI will you use?” and the steps change to match. Everything on this page works the same way: where it says Claude, read Codex.",
+  },
+  {
+    q: "I already have Claude Pro or Max.",
+    a: "Great, skip the sign-up. Just make sure you're signed in to Claude Desktop with the account you want your website under.",
+  },
+  {
     q: "I closed Claude halfway through setup. Do I start over?",
     a: "No. Open Claude Desktop, go to the Code tab, choose the same folder, and paste the setup message again. Claude checks what's already done and continues from there.",
   },

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { useOs, type Os } from "./os";
+import { AI_NAME, useOs, type Ai, type Os } from "./os";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -11,6 +11,8 @@ import { useOs, type Os } from "./os";
 export type DeckCtx = {
   os: Os;
   setOs: (o: Os) => void;
+  ai: Ai;
+  setAi: (a: Ai) => void;
   /** How many of this slide's reveal steps are showing. */
   build: number;
   host: string;
@@ -22,6 +24,8 @@ export type Slide = {
   id: string;
   label: string;
   only?: Os;
+  /** Show this slide only for one assistant. */
+  onlyAi?: Ai;
   /** Number of extra "clicks" this slide reveals before moving on. */
   builds?: number;
   render: (c: DeckCtx) => ReactNode;
@@ -157,7 +161,18 @@ function CopyPill({ text, label = "Copy message" }: { text: string; label?: stri
 }
 
 /** A message to paste into Claude, shown as an app window. [BRACKETS] are highlighted as fill-ins. */
-export function PromptWindow({ text, size = "lg", hint }: { text: string; size?: "md" | "lg"; hint?: ReactNode }) {
+export function PromptWindow({
+  text,
+  size = "lg",
+  hint,
+  to = "Claude",
+}: {
+  text: string;
+  size?: "md" | "lg";
+  hint?: ReactNode;
+  /** Who the message is for, shown in the window's title bar. */
+  to?: string;
+}) {
   const fillIn = /(\[[^\]]+\]|https:\/\/YOUR-SITE\.com)/g;
   const parts = text.split(fillIn);
   return (
@@ -166,7 +181,7 @@ export function PromptWindow({ text, size = "lg", hint }: { text: string; size?:
         <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
         <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
         <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 text-xs font-medium text-deck-fg-3">Message to Claude</span>
+        <span className="ml-3 text-xs font-medium text-deck-fg-3">Message to {to}</span>
       </div>
       <div className="p-[clamp(1.25rem,2.2vw,2.5rem)]">
         <p
@@ -283,12 +298,12 @@ export function Deck({
   title: string;
   /** Which nav item is this deck. */
   current: string;
-  /** Show the Mac/Windows switch (and let M/W keys change it). */
+  /** Show the Mac/Windows and Claude/Codex switches (and let M/W keys change the OS). */
   osAware?: boolean;
 }) {
-  const { os, setOs } = useOs();
+  const { os, setOs, ai, setAi } = useOs();
   const host = useHost();
-  const slides = all.filter((s) => !s.only || s.only === os);
+  const slides = all.filter((s) => (!s.only || s.only === os) && (!s.onlyAi || s.onlyAi === ai));
 
   const [id, setId] = useState(all[0].id);
   const [build, setBuild] = useState(0);
@@ -475,6 +490,7 @@ export function Deck({
   return (
     <div
       data-mode={mode}
+      data-ai={ai}
       className={`deck fixed inset-0 z-50 overflow-hidden bg-deck-bg font-sans text-deck-fg transition-colors duration-500 ${
         idle ? "cursor-none" : ""
       }`}
@@ -548,7 +564,8 @@ export function Deck({
         <div className={`${glass} ml-auto flex shrink-0 items-center gap-1 rounded-2xl p-1 xl:ml-0`}>
           {osAware && (
             <>
-              {(["mac", "windows"] as const).map((o) => (
+              {/* Codex's steps are the same on Mac and Windows, so the OS switch only shows for Claude. */}
+              {ai === "claude" && (["mac", "windows"] as const).map((o) => (
                 <button
                   key={o}
                   type="button"
@@ -558,6 +575,19 @@ export function Deck({
                   }`}
                 >
                   {o === "mac" ? "Mac" : "Windows"}
+                </button>
+              ))}
+              {ai === "claude" && <span className="mx-1 h-5 w-px bg-deck-border" />}
+              {(["claude", "codex"] as const).map((a) => (
+                <button
+                  key={a}
+                  type="button"
+                  onClick={() => setAi(a)}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-medium transition ${
+                    ai === a ? "bg-deck-fg text-deck-bg" : ctrl
+                  }`}
+                >
+                  {AI_NAME[a]}
                 </button>
               ))}
               <span className="mx-1 h-5 w-px bg-deck-border" />
@@ -615,7 +645,7 @@ export function Deck({
       {/* Stage */}
       <div className="absolute inset-0 flex items-start justify-center overflow-y-auto px-[6vw] pb-28 pt-24">
         <div key={slide.id} className={`my-auto w-full max-w-[96rem] ${dir === 1 ? "slide-in-next" : "slide-in-prev"}`}>
-          {slide.render({ os, setOs, build, host, jump })}
+          {slide.render({ os, setOs, ai, setAi, build, host, jump })}
         </div>
       </div>
 
