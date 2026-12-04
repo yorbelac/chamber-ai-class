@@ -24,8 +24,8 @@ const youDo = [
 ];
 
 const aiDoes = [
-  "Installs Chrome, Node.js and the developer tools",
-  "Adds its Chrome extension, so it can open pages and click for you",
+  "Installs Node.js and the developer tools",
+  "Adds its browser extension (Chrome, Edge, Brave or Arc), so it can open pages and click for you",
   "Walks you through two sign-ups, one click at a time",
   "Connects GitHub and Vercel, then adds your database",
   "Creates your project and puts it live on the internet",

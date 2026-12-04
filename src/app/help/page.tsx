@@ -34,7 +34,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Another browser window opened (Edge, Brave, Firefox…).",
-    a: "Just close it. Claude does everything in Chrome, where it can see the page. Never click Allow in a window Claude didn't ask you about.",
+    a: "Just close it. Your AI does everything in the browser where you installed its extension, where it can see the page. Never click Allow in a window Claude didn't ask you about.",
   },
   {
     q: "On Windows, Claude asked to turn on a “developer setting”.",

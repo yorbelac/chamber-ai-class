@@ -109,12 +109,12 @@ function moments(ai: Ai) {
     ai === "claude"
       ? {
           icon: "🧩",
-          title: "Claude's Chrome extension",
-          text: "Click “Add to Chrome”, then sign in with your Claude account. From then on, Claude opens the pages and fills in the forms. You just click the buttons it names.",
+          title: "Claude's browser extension",
+          text: "Click “Add to Chrome” (it says Chrome even in Edge), then sign in with your Claude account. From then on, Claude opens the pages and fills in the forms. You just click the buttons it names.",
         }
       : {
           icon: "🧩",
-          title: "Codex's Chrome extension",
+          title: "Codex's browser extension",
           text: "Codex shows you its Plugins page. Add the Chrome extension and approve its permissions. From then on, Codex opens the pages and fills in the forms. You just click the buttons it names.",
         },
     {
@@ -326,9 +326,6 @@ const SLIDES: Slide[] = [
             ) : (
               <Go href="https://developers.openai.com/codex/app">Download Codex</Go>
             )}
-            <Go href="https://www.google.com/chrome/" secondary>
-              Get Chrome
-            </Go>
           </>
         }
       >
@@ -350,9 +347,9 @@ const SLIDES: Slide[] = [
           </>
         )}
         <Callout icon="🌐">
-          You&apos;ll need <B>Google Chrome</B>. During setup, {AI_NAME[ai]} adds its Chrome extension so it can open
-          pages and click through sign-ups with you. If you don&apos;t have Chrome yet, {AI_NAME[ai]} installs it for
-          you.
+          Use <B>Chrome, Edge, Brave or Arc</B>, whichever you already have. During setup, {AI_NAME[ai]} adds its
+          browser extension so it can open pages and click through sign-ups with you. Only have Safari or Firefox?{" "}
+          {AI_NAME[ai]} installs Chrome for you.
         </Callout>
       </StepSlide>
     ),

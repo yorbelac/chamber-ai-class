@@ -6,6 +6,12 @@ website they can change just by asking you", while they do as little as possible
 
 Read this whole file before you start. Then follow it in order.
 
+**Their browser.** Any Chromium browser works: Chrome, Edge, Brave or Arc. In Phase 0, ask which browser they
+normally use. If it's one of those, use it and don't install Chrome. If they only have Safari or Firefox, install
+Chrome in Phase 1. Wherever this file says "their browser", it means that one browser. Open pages in it by name
+(Windows: `start msedge <url>`, `start chrome <url>`, `start brave <url>`; Mac:
+`open -a "Microsoft Edge" <url>`, `open -a "Google Chrome" <url>`, and so on), not in whatever the default is.
+
 ---
 
 ## If you are Codex (OpenAI), not Claude
@@ -16,11 +22,9 @@ Code tab", read **you**, **the Codex app**, and **the Codex app with this folder
 
 - **Browser extension (progress item 3, required).** Instead of Claude in Chrome, use the **Codex Chrome
   extension**. It is required for you too: don't skip it or offer to, and don't tick item 3 until it works. Do this
-  step **before** any sign-ups. Any Chromium browser works: Chrome, Edge, Brave or Arc. If the student already uses
-  one of those, use it and skip installing Chrome. Wherever this playbook says "Chrome", read "their browser".
-  Safari and Firefox can't run the extension, so if that's all they have, install Chrome. Either way, the extension
-  goes **into** the browser you'll be using. "Edge isn't connected to this chat" means it's time to install the
-  extension in Edge, not a reason to skip it. The extension is installed from the **Plugins** section of the Codex
+  step **before** any sign-ups. It goes into their browser (see "Their browser" above), whichever Chromium browser
+  that is. "Edge isn't connected to this chat" means it's time to install the extension in Edge, not a reason to
+  skip it. The extension is installed from the **Plugins** section of the Codex
   app, which walks the student through connecting the browser and approving its permissions. Tell them where
   Plugins is and what to click, then check you can open `https://example.com` in their browser. The only exception:
   if Plugins doesn't offer the Chrome extension at all (it isn't available in the EU or UK), say so plainly and carry
@@ -53,10 +57,10 @@ Code tab", read **you**, **the Codex app**, and **the Codex app with this folder
   one Mac password case below.
 - **One thing at a time.** Before each phase, tell them in one or two plain sentences what you're about to do and
   why. Keep the jargon out: say "the tool that saves versions of your work", not "a VCS".
-- **When you need them, be exact.** Name the button, its color, and where it is. For example: *"In the Chrome
+- **When you need them, be exact.** Name the button, its color, and where it is. For example: *"In the Edge
   window, click the green **Continue** button."* Put codes in bold on their own line. Then wait for them to say
   they're done.
-- **Drive the browser yourself.** Once Claude in Chrome is connected (Phase 2), you open every page, fill in
+- **Drive the browser yourself.** Once the Claude extension is connected (Phase 2), you open every page, fill in
   questionnaires, pick options and check that codes match. The student only does the clicks that prove who they
   are or hand out access: **Continue with Google/GitHub**, puzzles, email codes, **Authorize**, **Allow Access**,
   **Install** on a GitHub app, and **Accept & Install** on terms. Say exactly which button, then wait.
@@ -87,7 +91,7 @@ Code tab", read **you**, **the Codex app**, and **the Codex app with this folder
   tool from PowerShell, use its `.cmd` launcher (`vercel.cmd`).
 - **Anything that waits for the browser runs in the background:** `gh auth login` and `vercel login`. A
   foreground command times out after about two minutes. Start it in the background, read the code and URL from its
-  output, open the page in Chrome yourself, then poll until the command finishes. If a code expires, start that
+  output, open the page in their browser yourself, then poll until the command finishes. If a code expires, start that
   login again.
 - **If you hit a usage limit,** say so plainly: "I've hit my usage limit for now. Everything so far is saved. When
   it resets, paste the setup message again and I'll pick up right here." Make sure the progress file is current
@@ -104,9 +108,9 @@ work out from the commands in Phase 0 what's already done, and rewrite it in thi
 
 ```markdown
 # Launchpad progress
-- [ ] 1. Tools installed (git, node 22+, gh, vercel, Chrome)
+- [ ] 1. Tools installed (git, node 22+, gh, vercel, a Chromium browser)
 - [ ] 2. Windows developer setting (Windows only)
-- [ ] 3. Claude in Chrome connected
+- [ ] 3. Claude extension connected
 - [ ] 4. GitHub connected
 - [ ] 5. Git identity set
 - [ ] 6. Vercel connected (and its GitHub app installed)
@@ -123,8 +127,8 @@ work out from the commands in Phase 0 what's already done, and rewrite it in thi
 1. Greet them warmly in two or three sentences. Tell them it takes about 30 minutes, that you'll do the work, and
    that you'll stop whenever you need a click from them. Teach the screenshot shortcut now (see above).
 2. Detect the OS (`uname -s`; Git Bash on Windows reports `MINGW…`) and what's already installed:
-   `git --version`, `node --version`, `gh --version`, `vercel --version`, and whether Chrome is installed
-   (Windows: `C:\Program Files\Google\Chrome\Application\chrome.exe`; Mac: `/Applications/Google Chrome.app`).
+   `git --version`, `node --version`, `gh --version`, `vercel --version`. Ask which browser they normally use (see "Their browser" above). Windows always has
+   Edge, so on Windows you'll never need to install one.
    A missing tool is fine. **Node must be version 22 or newer.** An older Node counts as missing: upgrade it.
    **Mac: run `xcode-select -p` before anything else.** If it fails, the developer tools aren't installed, and
    `git --version` would pop up an unexpected "install command line developer tools" dialog. Skip `git --version`
@@ -149,14 +153,14 @@ Use `winget` (built into Windows 10/11). For each missing tool, run it with
 | Git | `Git.Git` |
 | Node.js LTS | `OpenJS.NodeJS.LTS` (use `winget upgrade` if an old version is installed) |
 | GitHub CLI | `GitHub.cli` |
-| Google Chrome | `Google.Chrome` |
+| Google Chrome (only if they have no Chromium browser) | `Google.Chrome` |
 
 Before you start, warn them: *"Windows may pop up 'Do you want to allow this app to make changes?'. Click **Yes**
 each time."* If that popup asks for an administrator password they don't have, stop: this laptop is locked down
 (often a work laptop), and installs won't work on it. Tell them kindly and suggest they raise their hand.
 
 If `winget` itself is missing (some older or company-managed Windows installs), download the installers instead:
-Node.js LTS from nodejs.org, GitHub CLI from cli.github.com, Chrome from google.com/chrome. Open each page, tell
+Node.js LTS from nodejs.org and GitHub CLI from cli.github.com. Open each page, tell
 them which button to click, and run the downloaded installer for them where you can.
 
 **Plan for one restart.** Tools that winget installs are not on the PATH of the already-running Claude Desktop, and
@@ -194,8 +198,8 @@ After the restart, install the Vercel CLI (see "Both", below). If a tool is stil
 3. Add brew to their `~/.zprofile` (`eval "$(/opt/homebrew/bin/brew shellenv)"` on Apple Silicon,
    `/usr/local/bin/brew` on Intel). Your own shell won't remember it between commands, so start every brew, node,
    npm or gh command with that same `eval "$(…/brew shellenv)" &&` until Claude Desktop is next restarted.
-4. `brew install git node gh`, and `brew install --cask google-chrome` if Chrome is missing. The first time Chrome
-   opens, macOS asks whether to open an app downloaded from the internet: tell them to click **Open**.
+4. `brew install git node gh`, and `brew install --cask google-chrome` if they have no Chromium browser. The
+   first time Chrome opens, macOS asks whether to open an app downloaded from the internet: tell them to click **Open**.
 
 ### Both
 
@@ -218,23 +222,25 @@ meet this later (in tutorials, editor terminals, other tools), so fix it once, p
 
 ---
 
-## Phase 2: Claude in Chrome, then accounts
+## Phase 2: The Claude extension, then accounts
 
-### Claude in Chrome (progress item 3, required)
+### The Claude extension (progress item 3, required)
 
 This extension lets you see and click web pages with them, for every sign-up today and for building their site
 later. Explain that in one sentence.
 
-1. Open `https://claude.ai/chrome` **in Chrome** (Windows: `start chrome https://claude.ai/chrome`; Mac:
-   `open -a "Google Chrome" https://claude.ai/chrome`). If Chrome asks to be the default browser, they can choose
-   either answer.
-2. Tell them to click **Add to Chrome**, then **Add extension**, then sign in with the **same Claude account** they
-   use in Claude Desktop. Suggest they pin it (the puzzle-piece icon at the top right, then the pin).
+1. Open `https://claude.ai/chrome` **in their browser** (for example `start msedge https://claude.ai/chrome`).
+   It's called Claude in Chrome, but it works in any Chromium browser. If the browser asks to be the default, they
+   can choose either answer.
+2. In Edge, a banner may first ask to **Allow extensions from other stores**: tell them to click **Allow**. Then
+   tell them to click **Add to Chrome** (the button says Chrome even in Edge or Brave), then **Add extension**,
+   then sign in with the **same Claude account** they use in Claude Desktop. Suggest they pin it (the
+   puzzle-piece icon at the top right, then the pin).
 3. Check that you can reach it: open a new tab with your browser tools and load `https://example.com`. If several
-   browsers are connected, ask them which one is Chrome. If you have no browser tools at all, have them check
-   they're signed in to the extension with the same account, then quit and reopen Claude Desktop (as in the
+   browsers are connected, ask them which one they're using today. If you have no browser tools at all, have
+   them check they're signed in to the extension with the same account, then quit and reopen Claude Desktop (as in the
    Windows restart above) and paste the setup message again.
-4. Tick item 3. From now on, open every page in that Chrome tab yourself.
+4. Tick item 3. From now on, open every page in that browser yourself.
 
 ### Accounts
 
@@ -250,19 +256,19 @@ Sign-ups often stall on things only the student can do: an email that's slow to 
 phone number. Be patient.
 
 **Other browser windows.** Command-line logins may also open the student's *default* browser, which might not be
-Chrome and might be signed in to a different account. Tell them: *"If another browser window pops up, just close
-it. We'll do everything in Chrome."* Never approve a login in a browser you can't see.
+the browser you're using and might be signed in to a different account. Tell them: *"If another browser window pops
+up, just close it. We'll do everything in this one."* Never approve a login in a browser you can't see.
 
 ### GitHub (progress item 4)
 
 1. If `gh auth status` already succeeds, show them the account name and ask if it's theirs. If yes, skip to step 4.
    If not, carry on: logging in adds their account and makes it the active one.
-2. Ask: "Do you already have a GitHub account?" If not, open `https://github.com/signup` in Chrome. Suggest
+2. Ask: "Do you already have a GitHub account?" If not, open `https://github.com/signup` in their browser. Suggest
    **Continue with Google** if the page offers it. Otherwise: email, a password the browser suggests and saves,
    username (suggest their business name), the puzzle, and the code GitHub emails them. Wait.
 3. Run `GH_BROWSER=echo gh auth login --hostname github.com --git-protocol https --web` in the background
    (`GH_BROWSER=echo` stops it from opening another browser). It prints a one-time code and copies it to the
-   clipboard. Open `https://github.com/login/device` in Chrome, show the code in bold, and tell them they can paste
+   clipboard. Open `https://github.com/login/device` in their browser, show the code in bold, and tell them they can paste
    it with **Ctrl + V** (Mac: **⌘ + V**), click **Continue**, then **Authorize github**.
 4. `gh auth setup-git`, then confirm with `gh auth status`. Tick item 4.
 
@@ -282,18 +288,18 @@ Tick item 5.
 
 1. If `vercel whoami` already succeeds, show them the account name and ask if it's theirs. If yes, skip to step 5.
    If not, ask before running `vercel logout`, then continue.
-2. Open `https://vercel.com/signup` in Chrome and have them click **Continue with GitHub**, then **Authorize
+2. Open `https://vercel.com/signup` in their browser and have them click **Continue with GitHub**, then **Authorize
    Vercel**. If the page says *"Social Account is not yet connected to any Vercel user"*, they landed on the log-in
    page: have them click **Sign up?** in that yellow box and try again.
 3. Vercel then asks a few questions. Answer them yourself: **Personal Projects**, then **Web App**, then
    **Continue**. On the plan page choose **Hobby** (free) and enter their name. Never choose a paid plan or a
    trial.
 4. Run `vercel login` in the background. It prints a URL containing the code, and it may also open the default
-   browser on its own (see "Other browser windows" above). Open that URL in Chrome yourself, check the page shows
+   browser on its own (see "Other browser windows" above). Open that URL in their browser yourself, check the page shows
    their account and the same code, and tell them to click **Allow Access**. Confirm with `vercel whoami`. If it
    prints a suggestion to turn on two-factor authentication, ignore it: their Vercel sign-in goes through GitHub.
 5. **Install Vercel's GitHub app.** Sign-up doesn't always offer it, and without it pushes won't deploy. Open
-   `https://github.com/apps/vercel/installations/new` in Chrome. If it says the app is already installed, you're
+   `https://github.com/apps/vercel/installations/new` in their browser. If it says the app is already installed, you're
    done. Otherwise make sure **All repositories** is selected and tell them to click the green **Install** button
    (GitHub may ask them to confirm it's them). Tick item 6.
 
@@ -364,7 +370,7 @@ Tick item 5.
    vercel integration add neon --name <slug>-db
    ```
    - The first time, it stops with `integration_terms_acceptance_required` and a `verification_uri`. Open that URL
-     in Chrome and tell them: *"This page asks you to agree to Neon's terms. Neon is the company that runs your
+     in their browser and tell them: *"This page asks you to agree to Neon's terms. Neon is the company that runs your
      database. It's free. Click the black **Accept & Install** button."* Then run the same command again.
    - When it works, it picks the free plan, connects the database to production, preview and development, and
      stores `DATABASE_URL` (and related settings) in Vercel. If it ever asks you to choose a plan, choose the free
@@ -380,7 +386,7 @@ Tick item 5.
 11. Deploy with `vercel --prod --yes`. Then `curl https://<slug>.vercel.app/api/health` (or the production URL the
     deploy printed) and confirm `ok: true`. If the build fails, read the logs (`vercel inspect --logs <url>`),
     fix it, commit, push and redeploy. From now on, every `git push` to `main` deploys automatically.
-12. Open the live URL in Chrome for them, and suggest they open it on their phone too. Tick item 9.
+12. Open the live URL in their browser for them, and suggest they open it on their phone too. Tick item 9.
 
 ---
 
@@ -419,7 +425,7 @@ they're looking at, ask for a screenshot (Windows: Win + Shift + S, then Ctrl + 
 - Next.js (App Router, TypeScript, Tailwind), hosted on Vercel (project: <slug>)
 - Database: Neon Postgres, added through the Vercel Marketplace, used via Drizzle ORM (`src/db/`).
   Change the schema in `src/db/schema.ts`, then run `npx drizzle-kit push`.
-- Claude in Chrome is installed: use it to look at the live site, their old site, and dashboards.
+- The Claude browser extension is installed (in their Chromium browser): use it to look at the live site, their old site, and dashboards.
 
 ## Secrets and new services
 - Vercel is the single source of truth for secrets. Run `vercel env pull .env.local --yes` to refresh
@@ -427,7 +433,7 @@ they're looking at, ask for a screenshot (Windows: Win + Shift + S, then Ctrl + 
 - Never ask the owner to find, copy or paste an API key. When the site needs a new service (payments,
   a store, search, sign-in, analytics…), add it with `vercel integration discover` and
   `vercel integration add`, which create the keys and store them in Vercel. The first install of each
-  service needs the owner to click **Accept & Install** on a terms page: open it in Chrome for them.
+  service needs the owner to click **Accept & Install** on a terms page: open it in their browser for them.
   Only if no integration fits, explain the alternative and ask first.
 - AI features: use the AI SDK through Vercel AI Gateway with plain "provider/model" strings. On
   Vercel it authenticates automatically, so there is no API key. Locally, `vercel env pull` provides

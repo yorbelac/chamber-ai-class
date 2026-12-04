@@ -35,7 +35,7 @@ const recipes: Recipe[] = [
     title: "Rebuild my current website",
     why: (name) => `The fastest way to start: ${name} studies your existing site and recreates it as a modern web app you fully own.`,
     prompt:
-      "My current website is https://YOUR-SITE.com. Please look through it page by page (use Chrome if you need to) and rebuild it in this project: same content, same pages, same overall feel, but modern, fast, and great on phones. Download the images we need. When it looks right, save, push and deploy, then send me the live link.",
+      "My current website is https://YOUR-SITE.com. Please look through it page by page (use the browser extension if you need to) and rebuild it in this project: same content, same pages, same overall feel, but modern, fast, and great on phones. Download the images we need. When it looks right, save, push and deploy, then send me the live link.",
   },
   {
     id: "describe",
