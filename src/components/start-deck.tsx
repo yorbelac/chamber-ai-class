@@ -1,5 +1,6 @@
 "use client";
 
+import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import {
   Address,
@@ -19,6 +20,15 @@ import {
 } from "./deck";
 import { useMagicPrompt } from "./magic-prompt";
 import { AI_NAME, type Ai, type Os } from "./os";
+import claudeCodeButton from "./shots/claude-code-button.png";
+import codexMenu from "./shots/codex-menu.png";
+
+/** A screenshot of the app, with what to click ringed in pink. */
+function Shot({ src, alt }: { src: StaticImageData; alt: string }) {
+  return (
+    <Image src={src} alt={alt} className="h-auto w-full max-w-sm rounded-2xl border border-deck-border shadow-lg" sizes="24rem" />
+  );
+}
 
 /** Claude Desktop on Windows needs Git installed by hand first; Codex doesn't. */
 const totalSteps = (os: Os, ai: Ai) => (ai === "claude" && os === "windows" ? 5 : 4);
@@ -382,8 +392,10 @@ const SLIDES: Slide[] = [
         <StepSlide n={totalSteps(os, ai) - 1} total={totalSteps(os, ai)} title="Open Claude's Code tab" time="2 min">
           <p>
             {os === "windows" && <>Restart Claude Desktop so it notices Git. </>}
-            Click <B>Code</B> at the top. When it asks for a folder, choose <B>Documents</B>.
+            Click the <B>&lt;/&gt;</B> button at the top of Claude&apos;s left-hand panel (ringed in pink below). That&apos;s
+            the Code tab. When it asks for a folder, choose <B>Documents</B>.
           </p>
+          <Shot src={claudeCodeButton} alt="Claude's left-hand panel, with the </> Code button at the top right ringed in pink" />
           <Callout icon="✅">
             Claude asks before it runs anything on your computer. When you see those prompts, click <B>Allow</B>. It
             explains each one first.
@@ -391,6 +403,11 @@ const SLIDES: Slide[] = [
         </StepSlide>
       ) : (
         <StepSlide n={totalSteps(os, ai) - 1} total={totalSteps(os, ai)} title="Point Codex at a folder" time="2 min">
+          <p>
+            If the app opens on <B>ChatGPT</B>, click the word <B>ChatGPT</B> at the top and choose <B>Codex</B> (ringed in
+            pink below).
+          </p>
+          <Shot src={codexMenu} alt="The menu under ChatGPT at the top of the app, with Codex ringed in pink" />
           <p>
             When Codex asks which folder or project to work in, choose <B>Documents</B>. Then start a new chat.
           </p>
